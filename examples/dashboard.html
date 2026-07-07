@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Expense Insight Dashboard</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #172026;
+      --muted: #66717a;
+      --line: #d9e1e7;
+      --panel: #ffffff;
+      --page: #f5f7f9;
+      --accent: #0f766e;
+      --accent-soft: #d9f2ee;
+      --warn: #b45309;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--ink);
+      background: var(--page);
+    }
+    header {
+      background: #102a2d;
+      color: white;
+      padding: 32px clamp(20px, 4vw, 56px);
+    }
+    header p { color: #c8dcda; margin: 8px 0 0; }
+    main {
+      width: min(1120px, calc(100% - 32px));
+      margin: 24px auto 48px;
+      display: grid;
+      gap: 20px;
+    }
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 16px;
+    }
+    .metric, section, .expense-card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      box-shadow: 0 8px 24px rgba(23, 32, 38, 0.06);
+    }
+    .metric { padding: 18px; }
+    .metric span { display: block; color: var(--muted); font-size: 14px; }
+    .metric strong { display: block; margin-top: 8px; font-size: 28px; }
+    section { padding: 20px; }
+    h1, h2 { margin: 0; }
+    h2 { font-size: 20px; margin-bottom: 16px; }
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.5fr) minmax(260px, 0.8fr);
+      gap: 20px;
+    }
+    .bar-row {
+      display: grid;
+      grid-template-columns: 140px minmax(120px, 1fr) 90px;
+      gap: 12px;
+      align-items: center;
+      margin: 12px 0;
+    }
+    .bar-track {
+      height: 12px;
+      background: #e8edf0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      background: var(--accent);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    td {
+      border-bottom: 1px solid var(--line);
+      padding: 10px 0;
+    }
+    td:last-child { text-align: right; font-weight: 700; }
+    .expense-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+    }
+    .expense-card { padding: 16px; box-shadow: none; }
+    .expense-card span {
+      float: right;
+      color: var(--warn);
+      font-weight: 700;
+    }
+    .expense-card small {
+      display: block;
+      clear: both;
+      color: var(--muted);
+      margin-top: 8px;
+    }
+    .expense-card p { margin: 10px 0 0; line-height: 1.45; }
+    @media (max-width: 760px) {
+      .layout { grid-template-columns: 1fr; }
+      .bar-row { grid-template-columns: 1fr; }
+      .bar-row strong { text-align: left; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Expense Insight Dashboard</h1>
+    <p>2026-07-01 to 2026-07-07</p>
+  </header>
+  <main>
+    <div class="metrics">
+      <div class="metric"><span>Total spending</span><strong>$193.88</strong></div>
+      <div class="metric"><span>Categories</span><strong>6</strong></div>
+      <div class="metric"><span>Top category</span><strong>Utilities</strong></div>
+    </div>
+    <div class="layout">
+      <section>
+        <h2>Spending by Category</h2>
+        
+    <div class="bar-row">
+      <span>Utilities</span>
+      <div class="bar-track"><div class="bar-fill" style="width: 25.0%"></div></div>
+      <strong>$48.50</strong>
+    </div>
+    
+
+    <div class="bar-row">
+      <span>Education</span>
+      <div class="bar-track"><div class="bar-fill" style="width: 20.6%"></div></div>
+      <strong>$39.99</strong>
+    </div>
+    
+
+    <div class="bar-row">
+      <span>Food</span>
+      <div class="bar-track"><div class="bar-fill" style="width: 20.3%"></div></div>
+      <strong>$39.40</strong>
+    </div>
+    
+
+    <div class="bar-row">
+      <span>Transport</span>
+      <div class="bar-track"><div class="bar-fill" style="width: 12.9%"></div></div>
+      <strong>$25.00</strong>
+    </div>
+    
+
+    <div class="bar-row">
+      <span>Shopping</span>
+      <div class="bar-track"><div class="bar-fill" style="width: 11.9%"></div></div>
+      <strong>$22.99</strong>
+    </div>
+    
+
+    <div class="bar-row">
+      <span>Entertainment</span>
+      <div class="bar-track"><div class="bar-fill" style="width: 9.3%"></div></div>
+      <strong>$18.00</strong>
+    </div>
+    
+      </section>
+      <section>
+        <h2>Top Merchants</h2>
+        <table><tr><td>Phone Provider</td><td>$48.50</td></tr>
+<tr><td>Online Course</td><td>$39.99</td></tr>
+<tr><td>Green Bowl Cafe</td><td>$28.00</td></tr>
+<tr><td>Metro Card</td><td>$25.00</td></tr>
+<tr><td>Book Store</td><td>$22.99</td></tr></table>
+      </section>
+    </div>
+    <section>
+      <h2>Largest Expenses</h2>
+      <div class="expense-grid">
+        <article class="expense-card">
+          <strong>Phone Provider</strong>
+          <span>$48.50</span>
+          <small>2026-07-04 · Utilities</small>
+          <p>Monthly phone bill</p>
+        </article>
+        
+
+        <article class="expense-card">
+          <strong>Online Course</strong>
+          <span>$39.99</span>
+          <small>2026-07-02 · Education</small>
+          <p>Python practice subscription</p>
+        </article>
+        
+
+        <article class="expense-card">
+          <strong>Metro Card</strong>
+          <span>$25.00</span>
+          <small>2026-07-01 · Transport</small>
+          <p>Weekly transit pass</p>
+        </article>
+        
+
+        <article class="expense-card">
+          <strong>Book Store</strong>
+          <span>$22.99</span>
+          <small>2026-07-07 · Shopping</small>
+          <p>Notebook and pens</p>
+        </article>
+        
+
+        <article class="expense-card">
+          <strong>Movie Theater</strong>
+          <span>$18.00</span>
+          <small>2026-07-05 · Entertainment</small>
+          <p>Weekend movie</p>
+        </article>
+        </div>
+    </section>
+  </main>
+</body>
+</html>

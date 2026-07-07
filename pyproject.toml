@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "expense-insight"
+version = "0.1.0"
+description = "Analyze expenses from CSV files and generate a simple HTML dashboard."
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [
+  { name = "Chaitanya Pavan Krishna" }
+]
+license = { text = "MIT" }
+keywords = ["python", "expenses", "budget", "csv", "dashboard"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Environment :: Console",
+  "Topic :: Office/Business :: Financial"
+]
+
+[project.scripts]
+expense-insight = "expense_insight.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
